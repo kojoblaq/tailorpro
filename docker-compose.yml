@@ -1,0 +1,18 @@
+# Dev only: PostgreSQL for Tailor Pro backend
+# Run: docker compose up -d
+# Then: DATABASE_URL=postgresql+asyncpg://tailor:tailor@localhost:5432/tailor_pro
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: tailor
+      POSTGRES_PASSWORD: tailor
+      POSTGRES_DB: tailor_pro
+    ports:
+      - "5432:5432"
+    volumes:
+      - tailor_pgdata:/var/lib/postgresql/data
+
+volumes:
+  tailor_pgdata: {}

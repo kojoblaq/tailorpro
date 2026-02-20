@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand: #c46f4a;
+  --ink: #0f0a08;
+  --cream: #fdf8f6;
+  --burgundy: #781e39;
+  --gold: #ca8a04;
+  --teal: #0f766e;
+  --emerald: #047857;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply font-body text-ink-950 antialiased bg-[var(--cream)];
+}
+
+.font-display {
+  font-family: var(--font-display), system-ui, sans-serif;
+}
+
+/* Fancy gradient text */
+.gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-burgundy-700 via-gold-600 to-teal-700;
+}
+
+/* Stitch / thread reveal: text appears as if being sewn (dashed line draws under) */
+.stitch-headline {
+  @apply inline-block font-display font-bold text-ink-950;
+  position: relative;
+}
+.stitch-headline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 3px;
+  width: 0;
+  background: repeating-linear-gradient(90deg, var(--burgundy) 0, var(--burgundy) 4px, transparent 4px, transparent 8px);
+  animation: stitch-draw 1.2s ease-out forwards;
+}
+.stitch-headline.step-2::after { animation-delay: 0.15s; }
+.stitch-headline.step-3::after { animation-delay: 0.3s; }
+@keyframes stitch-draw {
+  to { width: 100%; }
+}
+
+/* Letter-by-letter stitch (optional): each char gets a small delay */
+.stitch-chars {
+  display: inline-block;
+  overflow: hidden;
+}
+.stitch-chars span {
+  display: inline-block;
+  opacity: 0;
+  animation: stitch-char 0.25s ease-out forwards;
+}
+.stitch-chars span:nth-child(1) { animation-delay: 0.05s; }
+.stitch-chars span:nth-child(2) { animation-delay: 0.1s; }
+.stitch-chars span:nth-child(3) { animation-delay: 0.15s; }
+.stitch-chars span:nth-child(4) { animation-delay: 0.2s; }
+.stitch-chars span:nth-child(5) { animation-delay: 0.25s; }
+.stitch-chars span:nth-child(6) { animation-delay: 0.3s; }
+.stitch-chars span:nth-child(7) { animation-delay: 0.35s; }
+.stitch-chars span:nth-child(8) { animation-delay: 0.4s; }
+.stitch-chars span:nth-child(9) { animation-delay: 0.45s; }
+.stitch-chars span:nth-child(10) { animation-delay: 0.5s; }
+.stitch-chars span:nth-child(n+11) { animation-delay: 0.55s; }
+@keyframes stitch-char {
+  to { opacity: 1; }
+}

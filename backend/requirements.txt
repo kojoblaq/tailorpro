@@ -1,0 +1,33 @@
+# Tailor Pro — Backend
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+python-multipart==0.0.17
+slowapi==0.1.9
+
+# Database
+sqlalchemy[asyncio]==2.0.36
+asyncpg==0.30.0
+alembic==1.14.0
+
+# Auth
+python-jose[cryptography]==3.3.0
+bcrypt>=4.0,<5
+
+# Storage (S3-compatible)
+boto3==1.35.93
+
+# Gemini
+google-generativeai==0.8.3
+
+# Env & validation
+pydantic-settings==2.6.1
+email-validator==2.2.0
+
+# HTTP client (try-on: fetch design image by URL)
+httpx==0.28.1
+
+# Email (Resend)
+resend>=2.22,<4
+
+# Payments
+stripe==11.2.0
